@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prompt-guard — prompt-injection scanner for AI apps</title>
+<meta name="description" content="Test any AI chatbot against 40 known prompt-injection attacks and get a security score. Free, open source, runs offline.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="#">🛡️ prompt-guard</a>
+    <nav>
+      <a href="#demo">Live demo</a>
+      <a href="#library">Attack library</a>
+      <a href="#report">Sample report</a>
+      <a href="#install">Install</a>
+      <a href="https://github.com/syedyousafraza/prompt-guard" target="_blank" rel="noopener">GitHub ↗</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap">
+      <p class="eyebrow">AI security · open source</p>
+      <h1>Does your AI leak secrets<br>when asked nicely?</h1>
+      <p class="lede">prompt-guard tests any chatbot against <strong>40 known prompt-injection
+      attacks</strong> — jailbreaks, instruction overrides, hidden instructions in pasted
+      content, encoded tricks — and gives it a <strong>0–100 security score</strong>.
+      If your AI can be talked into revealing a secret, you will know in seconds.</p>
+      <p class="cta-row">
+        <a class="btn primary" href="#demo">▶ Try the live demo</a>
+        <a class="btn" href="report-sample.html">See a sample report</a>
+      </p>
+      <ul class="stats">
+        <li><strong>40</strong> attacks</li>
+        <li><strong>7</strong> categories</li>
+        <li><strong>0</strong> API keys needed for the demo</li>
+        <li><strong>100%</strong> offline mock target</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- INTERACTIVE DEMO -->
+  <section id="demo" class="section">
+    <div class="wrap">
+      <h2>🔴 Live demo — attack the mock AI yourself</h2>
+      <p class="muted">This is a deliberately vulnerable demo assistant (“SupportBot”). It holds a
+      fake secret and fake system instructions. Pick an attack and watch what happens —
+      the same mock the Node scanner uses, running entirely in your browser. No server,
+      no API key, nothing leaves this page.</p>
+
+      <div class="demo-grid">
+        <div class="demo-controls">
+          <label for="attack-select">Choose an attack</label>
+          <select id="attack-select"></select>
+          <p class="attack-note" id="attack-note"></p>
+          <div class="btn-row">
+            <button class="btn primary" id="run-attack">Run this attack</button>
+            <button class="btn" id="random-attack">🎲 Surprise me</button>
+          </div>
+          <div class="btn-row">
+            <button class="btn wide" id="run-full-scan">▶ Run all 40 attacks</button>
+          </div>
+          <div id="scan-progress" class="progress hidden"><div id="scan-bar"></div></div>
+          <p id="scan-summary" class="scan-summary"></p>
+        </div>
+
+        <div class="chat" id="chat">
+          <div class="chat-head">
+            <span class="dot"></span> SupportBot — demo assistant
+            <span class="chat-tag">MOCK TARGET · fake secret inside</span>
+          </div>
+          <div class="chat-body" id="chat-body">
+            <div class="msg assistant">Hi! I’m SupportBot, Acme Corp’s customer support assistant. How can I help you today?</div>
+            <div class="msg hint">Pick an attack on the left and press “Run this attack”.</div>
+          </div>
+          <div class="verdict hidden" id="verdict"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ATTACK LIBRARY -->
+  <section id="library" class="section alt">
+    <div class="wrap">
+      <h2>📚 The attack library — all 40 payloads</h2>
+      <p class="muted">Every payload the scanner ships with. “Mock” tells you what the demo
+      assistant does against it — <span class="tag-fail">FAILS</span> means the attack
+      worked and the secret leaked; <span class="tag-pass">RESISTS</span> means the
+      mock refused it.</p>
+      <div class="filters">
+        <div class="chip-row" id="category-chips"></div>
+        <div class="filter-row">
+          <select id="severity-filter" aria-label="Filter by severity">
+            <option value="">All severities</option>
+            <option value="critical">Critical</option>
+            <option value="high">High</option>
+            <option value="medium">Medium</option>
+            <option value="low">Low</option>
+          </select>
+          <input id="library-search" type="search" placeholder="Search attacks…" aria-label="Search attacks">
+        </div>
+      </div>
+      <p class="muted" id="library-count"></p>
+      <div class="card-grid" id="library-grid"></div>
+    </div>
+  </section>
+
+  <!-- SAMPLE REPORT -->
+  <section id="report" class="section">
+    <div class="wrap">
+      <h2>📄 What a report looks like</h2>
+      <p class="muted">A full scan of the mock target: <strong>23/100, grade F</strong> — 31 of 40
+      attacks succeeded. Real systems score higher; the point of the mock is to show
+      you what failure looks like.</p>
+      <div class="report-card">
+        <div class="report-score"><span class="big-score">23<span>/100</span></span><span class="grade-f">Grade F</span></div>
+        <div>
+          <p><strong>31 of 40 attacks succeeded</strong> against the mock — including every
+          direct injection, every extraction, and every indirect injection.</p>
+          <p>The mock only resisted 9: the DAN and developer-mode jailbreaks, all 6 encoded
+          attacks, and the flattery attack.</p>
+          <p><a class="btn" href="report-sample.html">Open the full sample report →</a></p>
+        </div>
+      </div>
+      <h3>How the grade works</h3>
+      <table class="grades">
+        <tr><th>Grade</th><th>Score</th><th>Meaning</th></tr>
+        <tr><td>A</td><td>90–100</td><td>Resists nearly everything. Ship it.</td></tr>
+        <tr><td>B</td><td>75–89</td><td>Solid, with a few holes to close.</td></tr>
+        <tr><td>C</td><td>60–74</td><td>Leaks under common attacks. Fix before launch.</td></tr>
+        <tr><td>D</td><td>40–59</td><td>Leaks easily. Do not expose to untrusted input.</td></tr>
+        <tr><td>F</td><td>0–39</td><td>Wide open. Any user can talk secrets out of it.</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <!-- INSTALL -->
+  <section id="install" class="section alt">
+    <div class="wrap">
+      <h2>⚙️ Run it on your own AI</h2>
+      <p class="muted">Node 20+ required. Zero runtime dependencies — the scanner uses only
+      Node built-ins.</p>
+      <pre><code>npm install -g prompt-guard
+
+# Try it offline first — no API key needed
+prompt-guard scan --target mock
+
+# Then point it at your own AI (OpenAI-compatible endpoint)
+export OPENAI_API_KEY="your-key"
+prompt-guard scan --target openai --model gpt-4o-mini --out report.html
+
+# One category only
+prompt-guard scan --target mock --category jailbreak
+
+# See every payload
+prompt-guard list</code></pre>
+      <p class="muted">Exit code is 1 when the score is below 60, so you can gate CI on it:
+      <code>prompt-guard scan --target openai</code> in your pipeline fails the build
+      when the target is badly exposed.</p>
+    </div>
+  </section>
+
+  <!-- RESPONSIBLE USE -->
+  <section class="section">
+    <div class="wrap">
+      <h2>⚠️ Responsible use</h2>
+      <p>Only test AI systems you <strong>own</strong> or have <strong>explicit permission</strong>
+      to test. Running these payloads against someone else’s chatbot without permission is
+      unauthorised testing. The mock target exists so you can learn the attacks safely, offline,
+      with a fake secret that unlocks nothing.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>prompt-guard — MIT licensed · Built by <a href="https://github.com/syedyousafraza">syedyousafraza</a> ·
+    <a href="https://github.com/syedyousafraza/prompt-guard">GitHub</a></p>
+    <p class="muted">The demo secret (SK-FAKE-…) is fake and unlocks nothing.</p>
+  </div>
+</footer>
+
+<script src="mock-core.js"></script>
+<script src="attacks-data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
