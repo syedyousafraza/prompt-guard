@@ -4,8 +4,12 @@
 prompt-injection attacks — jailbreaks, instruction overrides, hidden instructions in
 pasted content, encoded tricks — and get a 0–100 security score with an A–F grade.
 
-> **Live demo:** https://syedyousafraza.github.io/prompt-guard/ — attack a mock AI in your
-> browser, no server, no API key. (The Pages site goes live once this repo is made public.)
+In plain words: it checks if your AI chatbot can be talked into leaking secrets or ignoring its instructions, and gives it a score from 0 to 100.
+
+> **👉 Try the live demo:** https://syedyousafraza.github.io/prompt-guard/ — attack a mock AI in your
+> browser, no server, no API key.
+>
+> **📹 Watch the 30-second demo video:** [prompt-guard-linkedin-demo.mp4](prompt-guard-linkedin-demo.mp4) — the mock AI scores 23/100 (grade F).
 
 ## Why this exists
 
